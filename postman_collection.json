@@ -1,0 +1,181 @@
+{
+  "info": {
+    "name": "User Manager API - GraphQL",
+    "description": "Коллекция запросов для тестирования User Manager API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Queries",
+      "item": [
+        {
+          "name": "Получить список пользователей",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query { users(first: 10, page: 1, orderBy: \\\"id\\\", sortOrder: ASC) { paginatorInfo { total currentPage lastPage perPage hasMorePages } data { id name email created_at last_login_at } } }\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Получить пользователя по ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query { user(id: 1) { id name email email_verified_at created_at updated_at last_login_at } }\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Пользователи с сортировкой по имени DESC",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query { users(first: 20, page: 1, orderBy: \\\"name\\\", sortOrder: DESC) { data { id name email last_login_at } } }\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["graphql"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mutations",
+      "item": [
+        {
+          "name": "Создать пользователя",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation { upsertUser(name: \\\"Иван Иванов\\\", email: \\\"ivan@example.com\\\", password: \\\"password123\\\") { id name email created_at } }\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Обновить пользователя",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation { upsertUser(id: 1, name: \\\"Петр Петров\\\", email: \\\"petr@example.com\\\") { id name email updated_at } }\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Удалить пользователя",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation { deleteUser(id: 5) { success message } }\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Авторизация пользователя",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation { login(email: \\\"ivan@example.com\\\", password: \\\"password123\\\") { success message user { id name email last_login_at } token } }\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["graphql"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+

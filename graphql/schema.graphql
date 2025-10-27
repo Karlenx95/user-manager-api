@@ -1,0 +1,77 @@
+"A datetime string with format `Y-m-d H:i:s`, e.g. `2018-05-23 13:43:32`."
+scalar DateTime @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\DateTime")
+
+"Indicates what fields are available at the top level of a query operation."
+type Query {
+    "Получить список пользователей с пагинацией"
+    users(
+        "Количество элементов на странице"
+        first: Int! @rules(apply: ["required", "integer", "min:1", "max:100"])
+        
+        "Страница"
+        page: Int
+        
+        "Поле для сортировки"
+        orderBy: String = "id"
+        
+        "Направление сортировки (ASC или DESC)"
+        sortOrder: SortOrder = ASC
+    ): [User!]! @paginate(defaultCount: 10, builder: "App\\GraphQL\\Queries\\UsersQuery@resolve")
+    
+    "Получить пользователя по ID"
+    user(id: ID! @rules(apply: ["required", "exists:users"])): User @find
+}
+
+"Направление сортировки"
+enum SortOrder {
+    ASC @enum(value: "asc")
+    DESC @enum(value: "desc")
+}
+
+"Доступные операции изменения данных"
+type Mutation {
+    "Создать или обновить пользователя"
+    upsertUser(
+        id: ID
+        name: String! @rules(apply: ["required", "string", "max:255"])
+        email: String! @rules(apply: ["required", "email", "max:255"])
+        password: String @rules(apply: ["nullable", "string", "min:8"])
+    ): User! @field(resolver: "App\\GraphQL\\Mutations\\UpsertUser@resolve")
+    
+    "Удалить пользователя"
+    deleteUser(
+        id: ID! @rules(apply: ["required", "exists:users"])
+    ): DeleteUserResult! @field(resolver: "App\\GraphQL\\Mutations\\DeleteUser@resolve")
+    
+    "Авторизация пользователя"
+    login(
+        email: String! @rules(apply: ["required", "email"])
+        password: String! @rules(apply: ["required", "string"])
+    ): LoginResult! @field(resolver: "App\\GraphQL\\Mutations\\Login@resolve")
+}
+
+"Пользователь"
+type User {
+    id: ID!
+    name: String!
+    email: String!
+    email_verified_at: DateTime
+    created_at: DateTime!
+    updated_at: DateTime!
+    last_login_at: DateTime
+}
+
+"Результат удаления пользователя"
+type DeleteUserResult {
+    success: Boolean!
+    message: String!
+}
+
+"Результат авторизации"
+type LoginResult {
+    success: Boolean!
+    message: String!
+    user: User
+    token: String
+}
+
